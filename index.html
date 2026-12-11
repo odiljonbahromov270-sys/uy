@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VILLA-LUX // Orzular Uyi Do'koni — Zamonaviy Ko'chmas Mulk Platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --text-primary: #12151C;
+            --text-secondary: #5A6275;
+            --border-subtle: rgba(18, 21, 28, 0.1);
+            --gold-accent: #C5A059;
+            --gold-hover: #B08B43;
+            --gold-soft: rgba(197, 160, 89, 0.14);
+            --glass-bg: rgba(255, 255, 255, 0.82);
+        }
+
+        body.night-mode {
+            --bg-main: #0A0C10;
+            --bg-surface: #12151D;
+            --bg-card: #161A24;
+            --text-primary: #F4F5F7;
+            --text-secondary: #9CA3AF;
+            --border-subtle: rgba(197, 160, 89, 0.22);
+            --gold-accent: #D4AF37;
+            --gold-hover: #E5C158;
+            --gold-soft: rgba(212, 175, 55, 0.16);
+            --glass-bg: rgba(18, 21, 29, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.45s ease, color 0.45s ease;
+            overflow-x: hidden;
+        }
+
+        .font-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .surface-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #C5A059 0%, #DFBE76 50%, #B38B3F 100%);
+            color: #0E1117;
+            font-weight: 600;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 22px rgba(197, 160, 89, 0.28);
+        }
+        .gold-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(197, 160, 89, 0.42);
+            filter: brightness(1.04);
+        }
+        .gold-btn:active {
+            transform: scale(0.98);
+        }
+
+        .property-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.16);
+        }
+
+        .property-img-wrap img {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+        .property-card:hover .property-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        /* Day / Night Architectural Photo Lighting Simulation */
+        body.night-mode .arch-photo-ambient {
+            filter: brightness(0.76) contrast(1.12) saturate(1.15);
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(197, 160, 89, 0.25);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            border: 3px solid var(--bg-surface);
+            box-shadow: 0 0 12px rgba(197, 160, 89, 0.65);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Interactive Floor Plan Room Hover */
+        .floor-room {
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .floor-room:hover, .floor-room.active-room {
+            fill: rgba(197, 160, 89, 0.35);
+            stroke: #C5A059;
+            stroke-width: 2.5;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        /* Print Certificate Styles */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed;
+                inset: 0;
+                background: #FFFFFF !important;
+                color: #111111 !important;
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Luxury Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#8A6826] flex items-center justify-center text-[#0A0C10] shadow-md">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-luxury font-bold text-xl sm:text-2xl tracking-wider leading-none">
+                        VILLA<span class="text-[#C5A059]">-LUX</span>
+                    </div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] opacity-70 mt-0.5">Orzular Uyi Do'koni</div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                <a href="#catalog-section" class="hover:text-[#C5A059] transition">Uylar Katalogi</a>
+                <a href="#mortgage-section" class="hover:text-[#C5A059] transition">Ipoteka & Bo'lib To'lash</a>
+                <a href="#compare-section" class="hover:text-[#C5A059] transition">Uylarni Taqqoslash</a>
+                <a href="#benefits-section" class="hover:text-[#C5A059] transition">Kafolat & Xizmatlar</a>
+            </nav>
+
+            <!-- Interactive Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Day / Night Architectural Lighting Switch -->
+                <button id="theme-toggle-btn" onclick="toggleDayNight()" title="Kun / Tun Arxitektura Yoritish Rejimi"
+                    class="px-3 py-2 rounded-xl surface-box hover:border-[#C5A059] text-xs font-medium flex items-center gap-1.5 transition">
+                    <span id="theme-icon">☀️</span>
+                    <span class="hidden sm:inline" id="theme-label">Kun Rejimi</span>
+                </button>
+
+                <!-- Currency Switch (USD / UZS) -->
+                <button onclick="toggleCurrency()" title="Valyutani almashtirish ($ / So'm)"
+                    class="px-3 py-2 rounded-xl surface-box hover:border-[#C5A059] font-mono-num text-xs font-semibold text-[#C5A059] transition">
+                    <span id="currency-badge">USD $</span>
+                </button>
+
+                <!-- Favorites Filter Button -->
+                <button onclick="toggleFavoritesOnly()" id="fav-header-btn" title="Sevimli uylar"
+                    class="relative p-2.5 rounded-xl surface-box hover:border-[#C5A059] transition">
+                    <span class="text-sm">♥</span>
+                    <span id="fav-count-badge" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Reservation Cart Button -->
+                <button onclick="openCartDrawer()"
+                    class="relative px-3.5 py-2 rounded-xl gold-btn text-xs sm:text-sm flex items-center gap-2">
+                    <span>🏛️</span>
+                    <span class="hidden md:inline">Savat / Bron</span>
+                    <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-[#0A0C10] text-[#D4AF37] font-mono-num text-[11px] font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Architectural Showcase + Quick Filter Bar -->
+    <section class="relative pt-6 pb-12 sm:pt-10 sm:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Left Hero Headline & Stats -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 text-xs font-medium text-[#C5A059]">
+                        <span class="w-2 h-2 rounded-full bg-[#C5A059] animate-ping"></span>
+                        <span>Toshkent Elite Ko'chmas Mulk Koleksiyasi • 2026</span>
+                    </div>
+
+                    <h1 class="font-luxury font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight">
+                        Kelajak Uylari — <br>
+                        <span class="text-[#C5A059]">Bugun Sizning Mulkingiz</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base opacity-80 max-w-2xl leading-relaxed">
+                        Toshkentning eng nufuzli tumanlarida joylashgan aqlli villalar, panoramali pentxauslar va shinam kottejlarni bevosita quruvchidan xarid qiling yoki 0% boshlang'ich to'lov bilan onlayn bron qiling.
+                    </p>
+
+                    <!-- Live Property Counters -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-2 max-w-lg">
+                        <div class="surface-box rounded-2xl p-3.5">
+                            <div class="font-mono-num font-bold text-xl sm:text-2xl text-[#C5A059]" id="hero-total-count">9+</div>
+                            <div class="text-xs opacity-70 mt-0.5">Eksklyuziv Uylar</div>
+                        </div>
+                        <div class="surface-box rounded-2xl p-3.5">
+                            <div class="font-mono-num font-bold text-xl sm:text-2xl text-emerald-500">0%</div>
+                            <div class="text-xs opacity-70 mt-0.5">Bo'lib To'lash</div>
+                        </div>
+                        <div class="surface-box rounded-2xl p-3.5">
+                            <div class="font-mono-num font-bold text-xl sm:text-2xl text-[#C5A059]">24/7</div>
+                            <div class="text-xs opacity-70 mt-0.5">Smart-Uy Tizimi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Featured "Kun Taklifi" Interactive Architectural Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="surface-box rounded-3xl p-3 shadow-2xl relative group">
+                        <div class="relative rounded-2xl overflow-hidden h-72 sm:h-80">
+                            <img id="hero-showcase-img"
+                                src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85"
+                                onerror="this.src='https://placehold.co/800x600/161A24/C5A059?text=VILLA-LUX+PREMYERA'"
+                                alt="Kun Taklifi — Golden Mirzo Villa"
+                                class="w-full h-full object-cover arch-photo-ambient transition-all duration-700">
+
+                            <!-- Top Overlay Badges -->
+                            <div class="absolute top-3 left-3 right-3 flex justify-between items-center">
+                                <span class="px-3 py-1 rounded-full bg-[#0A0C10]/85 text-[#D4AF37] text-xs font-semibold backdrop-blur-md border border-[#D4AF37]/40">
+                                    ★ KUN TAKLIFI (-12%)
+                                </span>
+                                <button onclick="toggleDayNight()"
+                                    class="px-3 py-1 rounded-full bg-[#0A0C10]/80 text-white text-xs backdrop-blur-md border border-white/20 hover:border-[#D4AF37] transition">
+                                    <span id="showcase-light-label">🌗 Yoritishni almashtirish</span>
+                                </button>
+                            </div>
+
+                            <!-- Bottom Glass Info Card -->
+                            <div class="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#0A0C10]/85 backdrop-blur-md p-4 border border-white/15 text-white">
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <div class="text-[11px] text-[#D4AF37] uppercase tracking-wider">Mirzo Ulug'bek tumani</div>
+                                        <h3 class="font-luxury font-bold text-xl">Imperial Sky Villa</h3>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-mono-num font-bold text-lg text-[#D4AF37]" data-usd="485000">$485,000</div>
+                                        <div class="text-[11px] text-slate-300">420 m² • 6 xona • Basseyn</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex gap-2">
+                                    <button onclick="openPropertyModal(1)" class="flex-1 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+                                        3D Reja & Ko'rish
+                                    </button>
+                                    <button onclick="addToCart(1)" class="flex-1 py-2 rounded-xl gold-btn text-xs">
+                                        Bron Qilish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Quick-Filter Bar -->
+            <div class="surface-box rounded-2xl p-4 sm:p-5 mt-8 shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                    <!-- Tuman / Hudud -->
+                    <div>
+                        <label class="block text-xs font-medium opacity-75 mb-1.5">📍 Tuman / Hudud</label>
+                        <select id="filter-district" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                            <option value="all">Barcha tumanlar</option>
+                            <option value="Mirzo Ulug'bek">Mirzo Ulug'bek</option>
+                            <option value="Yunusobod">Yunusobod</option>
+                            <option value="Yakkasaroy">Yakkasaroy</option>
+                            <option value="Shayxontohur">Shayxontohur</option>
+                            <option value="Chilonzor">Chilonzor</option>
+                        </select>
+                    </div>
+
+                    <!-- Uy Turi -->
+                    <div>
+                        <label class="block text-xs font-medium opacity-75 mb-1.5">🏛️ Uy Turi</label>
+                        <select id="filter-type" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                            <option value="all">Barcha turlar</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Pentxaus">Pentxaus</option>
+                            <option value="Kottej">Kottej</option>
+                            <option value="Smart Kvartira">Smart Kvartira</option>
+                        </select>
+                    </div>
+
+                    <!-- Maksimal Narx -->
+                    <div>
+                        <label class="block text-xs font-medium opacity-75 mb-1.5">💰 Maksimal Narx (USD)</label>
+                        <select id="filter-price" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                            <option value="all">Cheklanmagan</option>
+                            <option value="180000">$180,000 gacha</option>
+                            <option value="300000">$300,000 gacha</option>
+                            <option value="500000">$500,000 gacha</option>
+                            <option value="900000">$900,000 gacha</option>
+                        </select>
+                    </div>
+
+                    <!-- Xonalar soni -->
+                    <div>
+                        <label class="block text-xs font-medium opacity-75 mb-1.5">🛏️ Xonalar soni</label>
+                        <select id="filter-rooms" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                            <option value="all">Istalgan</option>
+                            <option value="2">2+ xona</option>
+                            <option value="4">4+ xona</option>
+                            <option value="5">5+ xona</option>
+                        </select>
+                    </div>
+
+                    <!-- Search / Reset -->
+                    <div class="flex gap-2">
+                        <a href="#catalog-section" onclick="applyFilters()"
+                            class="flex-1 py-2.5 px-4 rounded-xl gold-btn text-sm text-center">
+                            Uylarni Topish
+                        </a>
+                        <button onclick="resetFilters()" title="Filtrlarni tozalash"
+                            class="px-3.5 py-2.5 rounded-xl surface-box hover:border-[#C5A059] text-sm transition">
+                            ↺
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PROPERTY CATALOG ("UYLAR DO'KONI" GRID) -->
+    <section id="catalog-section" class="py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <!-- Section Header & Sorting -->
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold">Eksklyuziv Katalog</span>
+                    <h2 class="font-luxury font-bold text-3xl sm:text-4xl mt-1">
+                        Uylar Do'koni <span id="catalog-result-count" class="text-lg font-mono-num opacity-60">(9 ta obyekt)</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <input id="search-keyword" type="text" oninput="applyFilters()" placeholder="Nomi yoki ko'cha bo'yicha qidirish..."
+                        class="px-3.5 py-2 rounded-xl surface-box text-xs sm:text-sm focus:outline-none focus:border-[#C5A059] w-56 sm:w-64">
+
+                    <select id="sort-select" onchange="applyFilters()"
+                        class="px-3.5 py-2 rounded-xl surface-box text-xs sm:text-sm focus:outline-none focus:border-[#C5A059]">
+                        <option value="popular">Saralash: Mashhurlik</option>
+                        <option value="price-asc">Narx: Arzondan qimmatga</option>
+                        <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                        <option value="area-desc">Maydon: Kattadan kichikka</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE COMPARISON SECTION ("UYLARNI TAQQOSLASH") -->
+    <section id="compare-section" class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="surface-box rounded-3xl p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold">Aqlli Tanlov</span>
+                        <h2 class="font-luxury font-bold text-2xl sm:text-3xl mt-0.5">Uylarni Yonma-Yon Taqqoslash (3 tagacha)</h2>
+                    </div>
+                    <button onclick="clearComparison()" class="px-3.5 py-2 rounded-xl surface-box hover:border-rose-400 text-xs text-rose-500 font-medium transition">
+                        Ro'yxatni tozalash
+                    </button>
+                </div>
+
+                <div id="comparison-container" class="overflow-x-auto">
+                    <!-- Dynamic Comparison Table -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MORTGAGE & INSTALLMENT CALCULATOR -->
+    <section id="mortgage-section" class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="surface-box rounded-3xl p-6 sm:p-10 shadow-xl">
+                <div class="max-w-2xl mb-8">
+                    <span class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold">Moliyaviy Rejalashtirish</span>
+                    <h2 class="font-luxury font-bold text-3xl sm:text-4xl mt-1">Ipoteka va Bo'lib To'lash Kalkulyatori</h2>
+                    <p class="text-xs sm:text-sm opacity-75 mt-2">
+                        O'zingizga qulay boshlang'ich to'lov va muddatni tanlang — tizim oylik to'lov miqdorini real vaqtda hisoblab beradi.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Sliders Left -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Home Price Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span>Uy Narxi</span>
+                                <span id="calc-price-display" class="font-mono-num font-bold text-[#C5A059]">$280,000</span>
+                            </div>
+                            <input id="calc-price" type="range" min="75000" max="950000" step="5000" value="280000" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-[11px] opacity-60 mt-1 font-mono-num">
+                                <span>$75,000</span>
+                                <span>$950,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Initial Payment % Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span>Boshlang'ich To'lov (<span id="calc-down-pct">30</span>%)</span>
+                                <span id="calc-down-display" class="font-mono-num font-bold text-emerald-500">$84,000</span>
+                            </div>
+                            <input id="calc-down" type="range" min="0" max="80" step="5" value="30" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-[11px] opacity-60 mt-1 font-mono-num">
+                                <span>0% (Aksiya)</span>
+                                <span>80%</span>
+                            </div>
+                        </div>
+
+                        <!-- Loan Term Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span>To'lov Muddati</span>
+                                <span id="calc-years-display" class="font-mono-num font-bold text-[#C5A059]">10 yil (120 oy)</span>
+                            </div>
+                            <input id="calc-years" type="range" min="1" max="20" step="1" value="10" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-[11px] opacity-60 mt-1 font-mono-num">
+                                <span>1 yil</span>
+                                <span>20 yil</span>
+                            </div>
+                        </div>
+
+                        <!-- Interest Rate Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span>Yillik Foiz Stavkasi (0% = Quruvchidan muddatli to'lov)</span>
+                                <span id="calc-rate-display" class="font-mono-num font-bold text-emerald-500">8%</span>
+                            </div>
+                            <input id="calc-rate" type="range" min="0" max="22" step="0.5" value="8" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-[11px] opacity-60 mt-1 font-mono-num">
+                                <span>0% (Halol Nasiya)</span>
+                                <span>22% (Bank Ipoteka)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Card Right -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl p-6 bg-gradient-to-br from-[#12151D] to-[#1C212E] text-white border border-[#C5A059]/40 shadow-2xl space-y-5">
+                            <div>
+                                <div class="text-xs uppercase tracking-widest text-[#D4AF37]">Oylik To'lov Miqdori</div>
+                                <div id="calc-monthly-result" class="font-mono-num font-bold text-3xl sm:text-4xl text-white mt-1">
+                                    $2,378 / oy
+                                </div>
+                                <div id="calc-monthly-uzs" class="text-xs text-slate-400 font-mono-num mt-1">
+                                    ≈ 30 438 400 so'm / oy
+                                </div>
+                            </div>
+
+                            <!-- Visual Breakdown Progress Bar -->
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-300 mb-1.5">
+                                    <span>Asosiy qarz vs Foiz ustamasi</span>
+                                    <span id="calc-ratio-label">76% / 24%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+                                    <div id="calc-bar-principal" class="bg-[#C5A059] h-full transition-all duration-300" style="width: 76%"></div>
+                                    <div id="calc-bar-interest" class="bg-emerald-500 h-full transition-all duration-300" style="width: 24%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] mt-2 text-slate-400">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C5A059]"></span> Kredit tanasi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Jami foiz</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10 text-xs">
+                                <div>
+                                    <div class="text-slate-400">Kredit summasi</div>
+                                    <div id="calc-loan-amount" class="font-mono-num font-bold text-sm text-white mt-0.5">$196,000</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400">Umumiy to'lov</div>
+                                    <div id="calc-total-payout" class="font-mono-num font-bold text-sm text-[#D4AF37] mt-0.5">$285,360</div>
+                                </div>
+                            </div>
+
+                            <button onclick="openCheckoutModal()" class="w-full py-3 rounded-xl gold-btn text-sm">
+                                Ushbu Shartlar Bilan Ariza Qoldirish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEES & SERVICES SECTION -->
+    <section id="benefits-section" class="py-10 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="surface-box rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-[#C5A059]/15 text-[#C5A059] flex items-center justify-center text-2xl mb-4">🛡️</div>
+                    <h3 class="font-luxury font-bold text-xl mb-2">100% Yuridik Kafolat & Kadastr</h3>
+                    <p class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                        Barcha xonadonlar va villalar tayyor kadastr hujjatlariga ega. Bitim notarial tartibda va raqamli sertifikat bilan rasmiylashtiriladi.
+                    </p>
+                </div>
+                <div class="surface-box rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mb-4">🤖</div>
+                    <h3 class="font-luxury font-bold text-xl mb-2">Smart-Uy Ekotizimi</h3>
+                    <p class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                        Har bir uyda ovozli boshqaruv, aqlli iqlim nazorati, yuzni tanuvchi Face-ID qulflar va 24/7 xavfsizlik kameralari o'rnatilgan.
+                    </p>
+                </div>
+                <div class="surface-box rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-[#C5A059]/15 text-[#C5A059] flex items-center justify-center text-2xl mb-4">💎</div>
+                    <h3 class="font-luxury font-bold text-xl mb-2">Trade-In & 0% Nasiya</h3>
+                    <p class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                        Eski kvartirangizni yangi villaga almashtirish (Trade-In) yoki 36 oygacha foizsiz muddatli to'lov imkoniyatidan foydalaning.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="surface-box border-t py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs opacity-75">
+            <div>
+                <span class="font-luxury font-bold text-base text-[#C5A059]">VILLA-LUX</span> — Toshkent shahri, Amir Temur shoh ko'chasi, 108-uy.
+            </div>
+            <div class="font-mono-num">
+                Aloqa markazi: +998 (71) 200-88-99 • © 2026 VILLA-LUX Uzbekistan
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODAL 1: PROPERTY DETAIL & INTERACTIVE 3D FLOOR PLAN INSPECTOR
+         ========================================================================== -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
+        <div class="surface-box rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative animate-fade-up">
+            <button onclick="closePropertyModal()"
+                class="sticky top-4 float-right mr-4 mt-4 z-20 w-9 h-9 rounded-full bg-black/75 text-white hover:bg-[#C5A059] hover:text-black flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <div id="property-modal-content" class="p-5 sm:p-8">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         DRAWER: SMART SHOPPING CART / RESERVATION DRAWER ("TANLANGAN UYLAR SAVATI")
+         ========================================================================== -->
+    <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md z-50 surface-box shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+            <div>
+                <h3 class="font-luxury font-bold text-2xl">Tanlangan Uylar Savati</h3>
+                <p class="text-xs opacity-70">Onlayn bron qilish va xarid rasmiylashtirish</p>
+            </div>
+            <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full surface-box hover:border-[#C5A059] flex items-center justify-center">✕</button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Cart items injected here -->
+        </div>
+
+        <div class="p-5 border-t space-y-3" style="border-color: var(--border-subtle);">
+            <div class="flex justify-between items-center text-sm">
+                <span class="opacity-75">Jami qiymati:</span>
+                <span id="cart-total-price" class="font-mono-num font-bold text-xl text-[#C5A059]">$0</span>
+            </div>
+            <button onclick="openCheckoutModal()" id="proceed-checkout-btn" class="w-full py-3.5 rounded-xl gold-btn text-sm">
+                Bron Qilish va Sertifikat Olish →
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MODAL 2: CHECKOUT & OFFICIAL DIGITAL RESERVATION CERTIFICATE
+         ========================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="surface-box rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-fade-up">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full surface-box flex items-center justify-center">✕</button>
+
+            <!-- Step 1: Checkout Form -->
+            <div id="checkout-form-step">
+                <span class="text-xs uppercase tracking-widest text-[#C5A059] font-semibold">Rasmiy Bronlash</span>
+                <h3 class="font-luxury font-bold text-2xl sm:text-3xl mt-1 mb-4">Xarid / Bron Ma'lumotlari</h3>
+
+                <form onsubmit="submitReservation(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">To'liq Ism-Sharifingiz *</label>
+                        <input id="buyer-name" type="text" required placeholder="Masalan: Sardor Karimov"
+                            class="w-full px-4 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">Telefon Raqamingiz *</label>
+                        <input id="buyer-phone" type="tel" required placeholder="+998 90 123 45 67"
+                            class="w-full px-4 py-2.5 rounded-xl surface-box text-sm font-mono-num focus:outline-none focus:border-[#C5A059]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">To'lov Turini Tanlang</label>
+                        <select id="buyer-payment"
+                            class="w-full px-4 py-2.5 rounded-xl surface-box text-sm focus:outline-none focus:border-[#C5A059]">
+                            <option value="100% Naqd / Pul o'tkazish (-5% qo'shimcha chegirma)">100% Naqd / Pul o'tkazish (-5% chegirma)</option>
+                            <option value="Bo'lib to'lash 0% (36 oyga halol nasiya)">Bo'lib to'lash 0% (36 oyga halol nasiya)</option>
+                            <option value="Bank Ipoteka Krediti (15 yilgacha)">Bank Ipoteka Krediti (15 yilgacha)</option>
+                        </select>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#C5A059]/10 border border-[#C5A059]/30 text-xs leading-relaxed">
+                        <strong>Eslatma:</strong> Onlayn bron qilish bepul bo'lib, tanlangan uy narxini 7 kalendar kuni davomida sizning nomingizga muzlatib qo'yadi.
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl gold-btn text-sm">
+                        Rasmiy Bron Sertifikatini Yaratish
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Official Digital Certificate -->
+            <div id="checkout-certificate-step" class="hidden">
+                <div id="certificate-printable" class="rounded-2xl border-2 border-[#C5A059] p-6 bg-gradient-to-b from-[#FAF8F5] to-[#F1ECE1] text-[#12151C] space-y-4">
+                    <div class="flex items-center justify-between border-b border-[#C5A059]/40 pb-3">
+                        <div>
+                            <div class="font-luxury font-bold text-2xl tracking-wider text-[#12151C]">VILLA<span class="text-[#B08B43]">-LUX</span></div>
+                            <div class="text-[10px] uppercase tracking-widest text-slate-600">Rasmiy Raqamli Bron Sertifikati</div>
+                        </div>
+                        <div class="text-right font-mono-num text-xs">
+                            <div class="font-bold text-[#B08B43]" id="cert-id">№ VL-2026-8841</div>
+                            <div id="cert-date" class="text-slate-600">11.12.2026</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between"><span class="text-slate-600">Mijoz:</span> <strong id="cert-buyer">—</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">Telefon:</span> <strong id="cert-phone" class="font-mono-num">—</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">To'lov shakli:</span> <strong id="cert-payment">—</strong></div>
+                        <div class="pt-2 border-t border-slate-300">
+                            <span class="text-slate-600 block mb-1">Bron qilingan ko'chmas mulk:</span>
+                            <div id="cert-properties" class="font-bold text-[#12151C]">—</div>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-300 text-base">
+                            <span class="font-semibold">Jami qiymati:</span>
+                            <strong id="cert-total" class="font-mono-num text-[#B08B43]">$0</strong>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-[#C5A059]/40 text-[11px] text-slate-600">
+                        <span>✓ Kadastr va narx 7 kunga kafolatlangan</span>
+                        <span class="font-mono-num font-bold text-emerald-700">TASDIQLANDI</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-5">
+                    <button onclick="window.print()" class="flex-1 py-3 rounded-xl surface-box hover:border-[#C5A059] text-xs sm:text-sm font-semibold">
+                        🖨️ Chop etish / PDF Saqlash
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="flex-1 py-3 rounded-xl gold-btn text-xs sm:text-sm">
+                        Tayyor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         FLOATING AI REALTOR ASSISTANT WIDGET ("AI RIELTOR YORDAMCHI")
+         ========================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <!-- Chat Popover -->
+        <div id="ai-realtor-box" class="hidden mb-3 w-80 sm:w-96 surface-box rounded-3xl shadow-2xl overflow-hidden border border-[#C5A059]/50 animate-fade-up">
+            <div class="p-4 bg-gradient-to-r from-[#12151D] to-[#1E2330] text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-[#C5A059] text-[#0A0C10] flex items-center justify-center font-bold text-sm">AI</div>
+                    <div>
+                        <div class="font-luxury font-bold text-base leading-none">AI Rieltor Yordamchi</div>
+                        <div class="text-[11px] text-[#D4AF37] mt-0.5">Shaxsiy uy tanlash maslahatchisi</div>
+                    </div>
+                </div>
+                <button onclick="toggleAIRealtor()" class="text-slate-300 hover:text-white text-sm">✕</button>
+            </div>
+
+            <div id="ai-realtor-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs leading-relaxed">
+                <div class="p-3 rounded-2xl rounded-tl-none bg-[#C5A059]/12 border border-[#C5A059]/30">
+                    Assalomu alaykum! Men <strong>VILLA-LUX AI Rieltoriman</strong>. Byudjetingiz (masalan: <em>"$200,000 gacha 4 xonali uy"</em>) yoki oila a'zolaringiz sonini yozing — eng mos uylarni darhol topib beraman!
+                </div>
+            </div>
+
+            <!-- Quick AI Prompts -->
+            <div class="px-3 pb-2 flex gap-1.5 overflow-x-auto">
+                <button onclick="askAIRealtor('200 000 dollargacha yaxshi uy tavsiya qil')"
+                    class="shrink-0 text-[11px] px-2.5 py-1 rounded-full surface-box hover:border-[#C5A059]">
+                    💰 $200k gacha
+                </button>
+                <button onclick="askAIRealtor('Katta oila uchun basseynli villa kerak')"
+                    class="shrink-0 text-[11px] px-2.5 py-1 rounded-full surface-box hover:border-[#C5A059]">
+                    🏊 Basseynli villa
+                </button>
+                <button onclick="askAIRealtor('Eng arzon smart kvartira qaysi?')"
+                    class="shrink-0 text-[11px] px-2.5 py-1 rounded-full surface-box hover:border-[#C5A059]">
+                    🤖 Smart kvartira
+                </button>
+            </div>
+
+            <div class="p-3 border-t flex gap-2" style="border-color: var(--border-subtle);">
+                <input id="ai-realtor-input" type="text" placeholder="Savolingizni yozing..."
+                    onkeydown="if(event.key==='Enter') sendAIRealtorMessage()"
+                    class="w-full px-3 py-2 rounded-xl surface-box text-xs focus:outline-none focus:border-[#C5A059]">
+                <button onclick="sendAIRealtorMessage()" class="px-3.5 py-2 rounded-xl gold-btn text-xs">
+                    ➤
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleAIRealtor()"
+            class="ml-auto px-4 py-3.5 rounded-full gold-btn shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
+            <span class="text-base">🤖</span>
+            <span>AI Rieltor</span>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /* ==========================================================================
+           1. VERIFIED LUXURY REAL ESTATE DATASET (TASHKENT 2026)
+           ========================================================================== */
+        const USD_TO_UZS = 12800;
+        let currentCurrency = 'USD'; // 'USD' or 'UZS'
+        let isNightMode = false;
+        let showFavoritesOnly = false;
+
+        const PROPERTIES = [
+            {
+                id: 1,
+                title: "Imperial Sky Villa",
+                district: "Mirzo Ulug'bek",
+                address: "Qorasuv bo'yi, 14-rezidensiya",
+                type: "Villa",
+                priceUSD: 485000,
+                area: 420,
+                rooms: 6,
+                floor: "2 qavat + Tom terrasa",
+                smartScore: "99%",
+                badge: "Top Sotuv",
+                popularRank: 10,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=85",
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Isitiladigan basseyn", "Smart-Uy AI", "3 ta avtoturargoh", "Shaxsiy bog'", "Quyosh panellari"],
+                floorPlan: [
+                    { name: "Panoramali Mehmonxona", area: 95, desc: "6 metrli shift, kamin va basseyn manzarasi" },
+                    { name: "Master Yotoqxona + Garderob", area: 68, desc: "Shaxsiy hammom va ochiq balkon bilan" },
+                    { name: "Oshxona & Ovqatlanish Zali", area: 54, desc: "Italiya marmar oroli va o'rnatilgan texnika" },
+                    { name: "Basseyn & Yozgi Terrasa", area: 120, desc: "Filtrlanuvchi basseyn va barbekyu zonasi" },
+                    { name: "Mehmonlar Xonalari (3 ta)", area: 83, desc: "Har biri alohida sanuzelga ega" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Boulevard Gold Pentxaus",
+                district: "Shayxontohur",
+                address: "Tashkent City, 24-qavat",
+                type: "Pentxaus",
+                priceUSD: 390000,
+                area: 265,
+                rooms: 5,
+                floor: "24 / 24 qavat",
+                smartScore: "98%",
+                badge: "Yangi",
+                popularRank: 9,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["360° Shahar manzarasi", "Shaxsiy lift", "Kinoteatr xonasi", "Face-ID kirish"],
+                floorPlan: [
+                    { name: "Sky Mehmonxona", area: 82, desc: "Pol dan shiftgacha panoramali oynalar" },
+                    { name: "Asosiy Yotoqxona", area: 48, desc: "Tungi shahar chiroqlariga qaragan" },
+                    { name: "Zamonaviy Oshxona", area: 38, desc: "Aqlli sensorli oshxona jihozlari" },
+                    { name: "Ochiq Tom Terrasa", area: 55, desc: "Jakuzi va dam olish maskani" },
+                    { name: "Ish Kabineti & Kutubxona", area: 42, desc: "Tovush o'tkazmaydigan maxsus xona" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Yunusobod Eco-Kottej",
+                district: "Yunusobod",
+                address: "Bodomzor bog'i yonida, 7-uy",
+                type: "Kottej",
+                priceUSD: 245000,
+                area: 230,
+                rooms: 5,
+                floor: "2 qavatli",
+                smartScore: "95%",
+                badge: "Chegirma",
+                popularRank: 8,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+                    "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Yashil hovli 3 sotix", "2 ta mashina garaji", "Issiq pol tizimi", "Qo'riqlanadigan hudud"],
+                floorPlan: [
+                    { name: "Keng Zal", area: 60, desc: "Yorug' va shinam oilaviy yig'ilish xonasi" },
+                    { name: "Ota-onalar Yotoqxonasi", area: 36, desc: "Alohida garderob xonasi bilan" },
+                    { name: "Oshxona-Studiya", area: 34, desc: "Hovliga chiqish eshigi mavjud" },
+                    { name: "Bolalar Xonalari (2 ta)", area: 52, desc: "Ekologik toza yog'och pollar" },
+                    { name: "Yozgi Ayvon & Hovli", area: 48, desc: "Mevali daraxtlar va favvora" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Yakkasaroy Smart Residence",
+                district: "Yakkasaroy",
+                address: "Shota Rustaveli ko'chasi, 45",
+                type: "Smart Kvartira",
+                priceUSD: 148000,
+                area: 124,
+                rooms: 3,
+                floor: "11 / 16 qavat",
+                smartScore: "99%",
+                badge: "Smart Uy",
+                popularRank: 9,
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Ovozli AI boshqaruv", "Yer osti parking", "Fitness & SPA", "24/7 Konsyerj"],
+                floorPlan: [
+                    { name: "Mehmonxona", area: 42, desc: "Aqlli yoritish va iqlim nazorati" },
+                    { name: "Asosiy Yotoqxona", area: 28, desc: "Shovqinsiz uch qavatli oynalar" },
+                    { name: "Oshxona", area: 22, desc: "Zamonaviy minimalizm dizayni" },
+                    { name: "Bolalar Xonasi + Balkon", area: 32, desc: "Keng loggia bilan" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Alabaster Royal Villa",
+                district: "Mirzo Ulug'bek",
+                address: "Lunacharskiy markazi, 3-tor ko'cha",
+                type: "Villa",
+                priceUSD: 620000,
+                area: 540,
+                rooms: 7,
+                floor: "3 qavat + Yerto'la SPA",
+                smartScore: "100%",
+                badge: "Top Sotuv",
+                popularRank: 10,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Yopiq va ochiq basseyn", "Turk hammomi & Sauna", "Lift", "4 ta avtoturargoh"],
+                floorPlan: [
+                    { name: "Grand Qabul Zali", area: 130, desc: "Marmar ustunlar va kristall qandillar" },
+                    { name: "Royal Suite Yotoqxona", area: 85, desc: "2 ta garderob va jakuzi hammom" },
+                    { name: "Chef Oshxonasi", area: 65, desc: "Professional oshxona texnikasi" },
+                    { name: "SPA & Basseyn Kompleksi", area: 140, desc: "Sauna, fitnes va suzish havzasi" },
+                    { name: "4 ta Qo'shimcha Yotoqxona", area: 120, desc: "Oilaviy va mehmonlar uchun" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Chilonzor Green Smart Loft",
+                district: "Chilonzor",
+                address: "Novza metro bekati yonida",
+                type: "Smart Kvartira",
+                priceUSD: 112000,
+                area: 96,
+                rooms: 2,
+                floor: "8 / 12 qavat",
+                smartScore: "96%",
+                badge: "Chegirma",
+                popularRank: 7,
+                image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Metroga 2 daqiqa", "Smart-qulf", "Bolalar maydonchasi", "0% Muddatli to'lov"],
+                floorPlan: [
+                    { name: "Studiya Mehmonxona", area: 44, desc: "Baland shiftli loft uslubi" },
+                    { name: "Yotoqxona", area: 26, desc: "Keng shkaf-kupe va ish stoli" },
+                    { name: "Oshxona & Terrasa", area: 26, desc: "Yashil xiyobonga qaragan balkon" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Samarqand Darvoza Sky Duplex",
+                district: "Shayxontohur",
+                address: "Qoratosh mavzesi, 19-uy",
+                type: "Pentxaus",
+                priceUSD: 295000,
+                area: 210,
+                rooms: 4,
+                floor: "15-16 qavat (Dupleks)",
+                smartScore: "97%",
+                badge: "Yangi",
+                popularRank: 8,
+                image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Ikki qavatli reja", "Shaxsiy terrasa", "Yer osti parking", "Xavfsizlik 24/7"],
+                floorPlan: [
+                    { name: "1-qavat Mehmonxona", area: 68, desc: "Spiral zinapoya va panoramali oyna" },
+                    { name: "2-qavat Master Zona", area: 58, desc: "Shaxsiy terrasa chiqishi bilan" },
+                    { name: "Oshxona", area: 34, desc: "Zamonaviy bar peshtaxtasi" },
+                    { name: "2 ta Yotoqxona", area: 50, desc: "Yorug' va shinam" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Botanika Bog'i Townhouse",
+                district: "Yunusobod",
+                address: "Bog'ishamol ko'chasi, 22",
+                type: "Kottej",
+                priceUSD: 218000,
+                area: 195,
+                rooms: 4,
+                floor: "2 qavatli",
+                smartScore: "94%",
+                badge: "Smart Uy",
+                popularRank: 7,
+                image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Toza havo hududi", "Shaxsiy hovli", "Quyosh suv isitgichi", "2 ta avtoturargoh"],
+                floorPlan: [
+                    { name: "Oilaviy Zal", area: 56, desc: "Bog' manzarali keng derazalar" },
+                    { name: "Yotoqxonalar (3 ta)", area: 78, desc: "Ikkinchi qavatda joylashgan" },
+                    { name: "Oshxona", area: 31, desc: "Tabiiy tosh bezaklari" },
+                    { name: "Yozgi Terrasa", area: 30, desc: "Dam olish hududi" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Seoul Mun Waterfront Apartment",
+                district: "Yakkasaroy",
+                address: "Bo'rijar kanali sohili, 5-blok",
+                type: "Smart Kvartira",
+                priceUSD: 175000,
+                area: 142,
+                rooms: 4,
+                floor: "9 / 14 qavat",
+                smartScore: "98%",
+                badge: "Top Sotuv",
+                popularRank: 9,
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=85",
+                gallery: [
+                    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=85"
+                ],
+                amenities: ["Sohil bo'yi sayilgohi", "Aqlli uy tizimi", "Savdo markazi pastda", "Yer osti garaj"],
+                floorPlan: [
+                    { name: "Sohilga qaragan Zal", area: 52, desc: "Suv bo'yining ajoyib manzarasi" },
+                    { name: "Master Yotoqxona", area: 32, desc: "Shaxsiy sanuzel bilan" },
+                    { name: "Oshxona", area: 24, desc: "Ergonomik dizayn" },
+                    { name: "2 ta Xona", area: 34, desc: "Bolalar yoki kabinet uchun" }
+                ]
+            }
+        ];
+
+        let favorites = JSON.parse(localStorage.getItem('villalux_favs') || '[]');
+        let cart = JSON.parse(localStorage.getItem('villalux_cart') || '[]');
+        let compareList = JSON.parse(localStorage.getItem('villalux_compare') || '[1, 2]');
+
+        /* ==========================================================================
+           2. CURRENCY & DAY/NIGHT ARCHITECTURAL LIGHTING CONTROLS
+           ========================================================================== */
+        function formatPrice(usdAmount) {
+            if (currentCurrency === 'USD') {
+                return '$' + usdAmount.toLocaleString('en-US');
+            } else {
+                const uzs = Math.round(usdAmount * USD_TO_UZS);
+                return uzs.toLocaleString('ru-RU') + " so'm";
+            }
+        }
+
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'USD' ? 'UZS' : 'USD';
+            document.getElementById('currency-badge').textContent = currentCurrency === 'USD' ? 'USD $' : "UZS So'm";
+            // Update static hero showcase price
+            document.querySelectorAll('[data-usd]').forEach(el => {
+                el.textContent = formatPrice(Number(el.getAttribute('data-usd')));
+            });
+            applyFilters();
+            renderCart();
+            renderComparison();
+            showToast(`Valyuta o'zgartirildi: ${currentCurrency === 'USD' ? 'AQSh Dollari ($)' : "O'zbek so'mi"}`);
+        }
+
+        function toggleDayNight() {
+            isNightMode = !isNightMode;
+            document.body.classList.toggle('night-mode', isNightMode);
+            document.getElementById('theme-icon').textContent = isNightMode ? '🌙' : '☀️';
+            document.getElementById('theme-label').textContent = isNightMode ? 'Tun Rejimi' : 'Kun Rejimi';
+            showToast(isNightMode ? "Tungi arxitektura yoritish rejimi yoqildi" : "Kunduzgi yorug'lik rejimi yoqildi");
+        }
+
+        /* ==========================================================================
+           3. CATALOG FILTERING, SORTING & CARD RENDERING
+           ========================================================================== */
+        function applyFilters() {
+            const district = document.getElementById('filter-district').value;
+            const type = document.getElementById('filter-type').value;
+            const maxPrice = document.getElementById('filter-price').value;
+            const minRooms = document.getElementById('filter-rooms').value;
+            const keyword = document.getElementById('search-keyword').value.toLowerCase().trim();
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = PROPERTIES.filter(item => {
+                if (showFavoritesOnly && !favorites.includes(item.id)) return false;
+                if (district !== 'all' && item.district !== district) return false;
+                if (type !== 'all' && item.type !== type) return false;
+                if (maxPrice !== 'all' && item.priceUSD > Number(maxPrice)) return false;
+                if (minRooms !== 'all' && item.rooms < Number(minRooms)) return false;
+                if (keyword && !item.title.toLowerCase().includes(keyword) && !item.address.toLowerCase().includes(keyword) && !item.district.toLowerCase().includes(keyword)) {
+                    return false;
+                }
+                return true;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.priceUSD - b.priceUSD);
+            else if (sortBy === 'price-desc') filtered.sort((a, b) => b.priceUSD - a.priceUSD);
+            else if (sortBy === 'area-desc') filtered.sort((a, b) => b.area - a.area);
+            else filtered.sort((a, b) => b.popularRank - a.popularRank);
+
+            renderPropertiesGrid(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-district').value = 'all';
+            document.getElementById('filter-type').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('filter-rooms').value = 'all';
+            document.getElementById('search-keyword').value = '';
+            document.getElementById('sort-select').value = 'popular';
+            showFavoritesOnly = false;
+            document.getElementById('fav-header-btn').classList.remove('border-[#C5A059]');
+            applyFilters();
+            showToast('Barcha filtrlar tozalandi');
+        }
+
+        function toggleFavoritesOnly() {
+            showFavoritesOnly = !showFavoritesOnly;
+            const btn = document.getElementById('fav-header-btn');
+            if (showFavoritesOnly) {
+                btn.classList.add('border-[#C5A059]');
+                showToast('Faqat sevimli uylar ko‘rsatilmoqda');
+            } else {
+                btn.classList.remove('border-[#C5A059]');
+                showToast('Barcha uylar ko‘rsatilmoqda');
+            }
+            applyFilters();
+        }
+
+        function renderPropertiesGrid(list) {
+            const grid = document.getElementById('properties-grid');
+            document.getElementById('catalog-result-count').textContent = `(${list.length} ta obyekt)`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full surface-box rounded-3xl p-12 text-center space-y-3">
+                        <div class="text-4xl">🏛️</div>
+                        <h3 class="font-luxury font-bold text-2xl">Tanlangan mezonlar bo'yicha uy topilmadi</h3>
+                        <p class="text-sm opacity-75">Filtrlarni o'zgartiring yoki barcha uylarni qayta ko'ring.</p>
+                        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl gold-btn text-xs">Barcha Uylarni Ko'rsatish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(prop => {
+                const isFav = favorites.includes(prop.id);
+                const isCompared = compareList.includes(prop.id);
+                const badgeStyle = prop.badge === 'Chegirma'
+                    ? 'bg-emerald-500 text-white'
+                    : (prop.badge === 'Top Sotuv' ? 'bg-[#C5A059] text-[#0A0C10]' : 'bg-[#0A0C10]/85 text-[#D4AF37] border border-[#D4AF37]/40');
+
+                return `
+                    <article class="property-card flex flex-col justify-between animate-fade-up">
+                        <div>
+                            <!-- Image Header -->
+                            <div class="property-img-wrap relative h-56 overflow-hidden">
+                                <img src="${prop.image}"
+                                    onerror="this.src='https://placehold.co/800x500/161A24/C5A059?text=${encodeURIComponent(prop.title)}'"
+                                    alt="${prop.title}"
+                                    class="w-full h-full object-cover arch-photo-ambient">
+
+                                <div class="absolute top-3 left-3 flex gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow ${badgeStyle}">
+                                        ${prop.badge}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] backdrop-blur-md">
+                                        ${prop.type}
+                                    </span>
+                                </div>
+
+                                <!-- Favorite & Compare Overlay Buttons -->
+                                <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+                                    <button onclick="toggleFavorite(${prop.id})" title="Sevimlilarga qo'shish"
+                                        class="w-9 h-9 rounded-full bg-black/70 backdrop-blur-md flex items-center justify-center text-sm transition hover:scale-110 ${isFav ? 'text-rose-500' : 'text-white'}">
+                                        ${isFav ? '♥' : '♡'}
+                                    </button>
+                                    <button onclick="toggleCompare(${prop.id})" title="Taqqoslashga qo'shish"
+                                        class="w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center text-xs font-bold transition hover:scale-110 ${isCompared ? 'bg-[#C5A059] text-black' : 'bg-black/70 text-white'}">
+                                        ⇄
+                                    </button>
+                                </div>
+
+                                <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[11px] text-emerald-400 font-mono-num">
+                                    Smart-Uy: ${prop.smartScore}
+                                </div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-5">
+                                <div class="text-xs text-[#C5A059] font-medium mb-1">📍 ${prop.district} • ${prop.address}</div>
+                                <h3 class="font-luxury font-bold text-2xl leading-snug">${prop.title}</h3>
+
+                                <div class="font-mono-num font-bold text-xl text-[#C5A059] mt-2">
+                                    ${formatPrice(prop.priceUSD)}
+                                </div>
+
+                                <!-- Specs Strip -->
+                                <div class="grid grid-cols-3 gap-2 my-4 py-2.5 px-3 rounded-xl bg-[#C5A059]/8 border border-[#C5A059]/20 text-center text-xs">
+                                    <div>
+                                        <div class="font-mono-num font-bold">${prop.area} m²</div>
+                                        <div class="text-[10px] opacity-70">Maydon</div>
+                                    </div>
+                                    <div class="border-x border-[#C5A059]/20">
+                                        <div class="font-mono-num font-bold">${prop.rooms} xona</div>
+                                        <div class="text-[10px] opacity-70">Xonalar</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold truncate">${prop.floor.split(' ')[0]} qav.</div>
+                                        <div class="text-[10px] opacity-70">Qavat</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div class="px-5 pb-5 flex gap-2">
+                            <button onclick="openPropertyModal(${prop.id})"
+                                class="flex-1 py-2.5 px-3 rounded-xl surface-box hover:border-[#C5A059] text-xs font-semibold transition">
+                                Batafsil & 3D Reja
+                            </button>
+                            <button onclick="addToCart(${prop.id})"
+                                class="flex-1 py-2.5 px-3 rounded-xl gold-btn text-xs">
+                                Savatga / Bron
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           4. INTERACTIVE HOUSE DETAIL MODAL & FLOOR PLAN INSPECTOR
+           ========================================================================== */
+        function openPropertyModal(id) {
+            const prop = PROPERTIES.find(p => p.id === id);
+            if (!prop) return;
+
+            const roomsHtml = prop.floorPlan.map((room, idx) => `
+                <div onclick="highlightFloorRoom(${idx}, '${room.name}', ${room.area}, '${room.desc}')"
+                    id="room-card-${idx}"
+                    class="p-3 rounded-xl surface-box hover:border-[#C5A059] cursor-pointer transition flex items-center justify-between gap-2 ${idx === 0 ? 'border-[#C5A059] bg-[#C5A059]/10' : ''}">
+                    <div>
+                        <div class="font-semibold text-xs sm:text-sm">${room.name}</div>
+                        <div class="text-[11px] opacity-70">${room.desc}</div>
+                    </div>
+                    <span class="font-mono-num font-bold text-xs px-2.5 py-1 rounded-lg bg-[#C5A059]/15 text-[#C5A059] shrink-0">
+                        ${room.area} m²
+                    </span>
+                </div>
+            `).join('');
+
+            const amenitiesHtml = prop.amenities.map(a => `
+                <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/12 text-emerald-500 border border-emerald-500/30 font-medium">
+                    ✓ ${a}
+                </span>
+            `).join('');
+
+            document.getElementById('property-modal-content').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Image & Interactive SVG Blueprint -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="rounded-2xl overflow-hidden h-64 relative">
+                            <img src="${prop.image}"
+                                onerror="this.src='https://placehold.co/800x500/161A24/C5A059?text=${encodeURIComponent(prop.title)}'"
+                                class="w-full h-full object-cover arch-photo-ambient">
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/80 text-[#D4AF37] text-xs font-semibold">
+                                ${prop.district} • ${prop.type}
+                            </span>
+                        </div>
+
+                        <!-- Interactive Architectural 3D-Style Blueprint SVG -->
+                        <div class="surface-box rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#C5A059]">📐 Interaktiv 3D Arxitektura Rejasi</span>
+                                <span class="font-mono-num text-xs opacity-70">Jami: ${prop.area} m²</span>
+                            </div>
+
+                            <svg viewBox="0 0 400 210" class="w-full h-44 rounded-xl bg-[#0E1117] border border-[#C5A059]/30 p-2">
+                                <!-- Outer Walls -->
+                                <rect x="15" y="15" width="370" height="180" rx="8" fill="none" stroke="#C5A059" stroke-width="2"/>
+                                <!-- Living Room -->
+                                <rect id="svg-room-0" onclick="highlightFloorRoom(0, '${prop.floorPlan[0]?.name || 'Zal'}', ${prop.floorPlan[0]?.area || 60}, '${prop.floorPlan[0]?.desc || ''}')"
+                                    x="22" y="22" width="180" height="95" rx="4" fill="rgba(197,160,89,0.28)" stroke="#C5A059" stroke-width="1.5" class="floor-room active-room"/>
+                                <text x="112" y="72" fill="#F4F5F7" font-size="11" text-anchor="middle" font-weight="bold">Mehmonxona</text>
+
+                                <!-- Master Bedroom -->
+                                <rect id="svg-room-1" onclick="highlightFloorRoom(1, '${prop.floorPlan[1]?.name || 'Yotoqxona'}', ${prop.floorPlan[1]?.area || 40}, '${prop.floorPlan[1]?.desc || ''}')"
+                                    x="210" y="22" width="168" height="95" rx="4" fill="rgba(255,255,255,0.06)" stroke="#9CA3AF" stroke-width="1" class="floor-room"/>
+                                <text x="294" y="72" fill="#F4F5F7" font-size="11" text-anchor="middle">Yotoqxona</text>
+
+                                <!-- Kitchen -->
+                                <rect id="svg-room-2" onclick="highlightFloorRoom(2, '${prop.floorPlan[2]?.name || 'Oshxona'}', ${prop.floorPlan[2]?.area || 30}, '${prop.floorPlan[2]?.desc || ''}')"
+                                    x="22" y="124" width="140" height="64" rx="4" fill="rgba(255,255,255,0.06)" stroke="#9CA3AF" stroke-width="1" class="floor-room"/>
+                                <text x="92" y="160" fill="#F4F5F7" font-size="11" text-anchor="middle">Oshxona</text>
+
+                                <!-- Terrace / Extra Rooms -->
+                                <rect id="svg-room-3" onclick="highlightFloorRoom(3, '${prop.floorPlan[3]?.name || 'Terrasa'}', ${prop.floorPlan[3]?.area || 45}, '${prop.floorPlan[3]?.desc || ''}')"
+                                    x="170" y="124" width="208" height="64" rx="4" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-width="1" class="floor-room"/>
+                                <text x="274" y="160" fill="#6EE7B7" font-size="11" text-anchor="middle">Terrasa / Dam olish</text>
+                            </svg>
+
+                            <div id="active-room-inspector" class="mt-2.5 p-2.5 rounded-xl bg-[#C5A059]/12 border border-[#C5A059]/30 text-xs">
+                                <strong class="text-[#C5A059]">${prop.floorPlan[0].name} (${prop.floorPlan[0].area} m²):</strong> ${prop.floorPlan[0].desc}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Details & Room Breakdown -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xs text-[#C5A059] font-medium">📍 ${prop.address}</div>
+                            <h2 class="font-luxury font-bold text-3xl mt-1">${prop.title}</h2>
+                            <div class="font-mono-num font-bold text-2xl text-[#C5A059] mt-2">${formatPrice(prop.priceUSD)}</div>
+
+                            <div class="flex flex-wrap gap-1.5 my-3">
+                                ${amenitiesHtml}
+                            </div>
+
+                            <div class="text-xs font-bold uppercase tracking-wider opacity-75 mt-4 mb-2">
+                                Xonalar Bo'yicha Taqsimot (Bosing va tekshiring):
+                            </div>
+                            <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                                ${roomsHtml}
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t flex gap-3" style="border-color: var(--border-subtle);">
+                            <button onclick="useInCalculator(${prop.priceUSD})"
+                                class="flex-1 py-3 rounded-xl surface-box hover:border-[#C5A059] text-xs font-semibold">
+                                🧮 Ipoteka Hisoblash
+                            </button>
+                            <button onclick="addToCart(${prop.id}); closePropertyModal();"
+                                class="flex-1 py-3 rounded-xl gold-btn text-xs">
+                                Savatga Qo'shish & Bron
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function highlightFloorRoom(idx, name, area, desc) {
+            document.querySelectorAll('.floor-room').forEach(r => r.classList.remove('active-room'));
+            const svgEl = document.getElementById(`svg-room-${idx}`);
+            if (svgEl) svgEl.classList.add('active-room');
+
+            const inspector = document.getElementById('active-room-inspector');
+            if (inspector) {
+                inspector.innerHTML = `<strong class="text-[#C5A059]">${name} (${area} m²):</strong> ${desc}`;
+            }
+        }
+
+        function closePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function useInCalculator(usdPrice) {
+            closePropertyModal();
+            const slider = document.getElementById('calc-price');
+            slider.value = Math.min(950000, Math.max(75000, usdPrice));
+            calculateMortgage();
+            document.getElementById('mortgage-section').scrollIntoView({ behavior: 'smooth' });
+            showToast('Uy narxi ipoteka kalkulyatoriga yuklandi');
+        }
+
+        /* ==========================================================================
+           5. FAVORITES, CART DRAWER, COMPARISON & CHECKOUT CERTIFICATE
+           ========================================================================== */
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(f => f !== id);
+                showToast("Sevimlilardan olib tashlandi");
+            } else {
+                favorites.push(id);
+                showToast("Sevimli uylarga qo'shildi ♥");
+            }
+            localStorage.setItem('villalux_favs', JSON.stringify(favorites));
+            updateBadges();
+            applyFilters();
+        }
+
+        function toggleCompare(id) {
+            if (compareList.includes(id)) {
+                compareList = compareList.filter(c => c !== id);
+                showToast("Taqqoslash ro'yxatidan chiqarildi");
+            } else {
+                if (compareList.length >= 3) {
+                    compareList.shift();
+                }
+                compareList.push(id);
+                showToast("Taqqoslash jadvaliga qo'shildi ⇄");
+            }
+            localStorage.setItem('villalux_compare', JSON.stringify(compareList));
+            applyFilters();
+            renderComparison();
+        }
+
+        function clearComparison() {
+            compareList = [];
+            localStorage.setItem('villalux_compare', JSON.stringify(compareList));
+            applyFilters();
+            renderComparison();
+            showToast("Taqqoslash jadvali tozalandi");
+        }
+
+        function renderComparison() {
+            const box = document.getElementById('comparison-container');
+            const items = compareList.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean);
+
+            if (items.length === 0) {
+                box.innerHTML = `<div class="text-center py-8 text-sm opacity-70">Taqqoslash uchun katalogdagi uylar ustidagi <strong>⇄</strong> tugmasini bosing (3 tagacha).</div>`;
+                return;
+            }
+
+            box.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px]">
+                    <thead>
+                        <tr class="border-b" style="border-color: var(--border-subtle);">
+                            <th class="py-3 px-4 opacity-70 font-medium">Ko'rsatkichlar</th>
+                            ${items.map(p => `
+                                <th class="py-3 px-4">
+                                    <div class="font-luxury font-bold text-lg text-[#C5A059]">${p.title}</div>
+                                    <div class="text-xs font-normal opacity-70">${p.district}</div>
+                                </th>
+                            `).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y" style="border-color: var(--border-subtle);">
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Narxi</td>
+                            ${items.map(p => `<td class="py-3 px-4 font-mono-num font-bold text-[#C5A059]">${formatPrice(p.priceUSD)}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Uy turi</td>
+                            ${items.map(p => `<td class="py-3 px-4">${p.type}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Umumiy maydon</td>
+                            ${items.map(p => `<td class="py-3 px-4 font-mono-num">${p.area} m²</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Xonalar soni</td>
+                            ${items.map(p => `<td class="py-3 px-4 font-mono-num">${p.rooms} xona</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Smart-Uy reytingi</td>
+                            ${items.map(p => `<td class="py-3 px-4 font-mono-num text-emerald-500 font-bold">${p.smartScore}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium opacity-75">Harakat</td>
+                            ${items.map(p => `
+                                <td class="py-3 px-4">
+                                    <button onclick="addToCart(${p.id})" class="px-3 py-1.5 rounded-lg gold-btn text-xs">Bron qilish</button>
+                                </td>
+                            `).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function addToCart(id) {
+            if (!cart.includes(id)) {
+                cart.push(id);
+                localStorage.setItem('villalux_cart', JSON.stringify(cart));
+                updateBadges();
+                renderCart();
+                showToast("Uy bron qilish savatiga qo'shildi!");
+            } else {
+                showToast("Ushbu uy allaqachon savatda mavjud");
+            }
+            openCartDrawer();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c !== id);
+            localStorage.setItem('villalux_cart', JSON.stringify(cart));
+            updateBadges();
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items-list');
+            const items = cart.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean);
+
+            if (items.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-14 space-y-2 opacity-70">
+                        <div class="text-4xl">🏛️</div>
+                        <div class="text-sm font-medium">Savatingiz hozircha bo'sh</div>
+                        <div class="text-xs">Katalogdan yoqqan uyingizni tanlang</div>
+                    </div>
+                `;
+                document.getElementById('cart-total-price').textContent = formatPrice(0);
+                return;
+            }
+
+            let totalUSD = 0;
+            list.innerHTML = items.map(p => {
+                totalUSD += p.priceUSD;
+                return `
+                    <div class="p-3 rounded-2xl surface-box flex items-center gap-3">
+                        <img src="${p.image}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="font-luxury font-bold text-base truncate">${p.title}</div>
+                            <div class="text-[11px] opacity-70">${p.district} • ${p.area} m²</div>
+                            <div class="font-mono-num font-bold text-xs text-[#C5A059] mt-0.5">${formatPrice(p.priceUSD)}</div>
+                        </div>
+                        <button onclick="removeFromCart(${p.id})" class="text-rose-500 hover:bg-rose-500/10 p-2 rounded-lg text-xs">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total-price').textContent = formatPrice(totalUSD);
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        function updateBadges() {
+            document.getElementById('fav-count-badge').textContent = favorites.length;
+            document.getElementById('cart-count-badge').textContent = cart.length;
+        }
+
+        function openCheckoutModal() {
+            closeCartDrawer();
+            document.getElementById('checkout-form-step').classList.remove('hidden');
+            document.getElementById('checkout-certificate-step').classList.add('hidden');
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitReservation(e) {
+            e.preventDefault();
+            const buyer = document.getElementById('buyer-name').value.trim();
+            const phone = document.getElementById('buyer-phone').value.trim();
+            const payment = document.getElementById('buyer-payment').value;
+
+            const selectedItems = cart.length > 0
+                ? cart.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean)
+                : [PROPERTIES[0]];
+
+            const totalUSD = selectedItems.reduce((sum, item) => sum + item.priceUSD, 0);
+            const randomCode = '№ VL-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('cert-id').textContent = randomCode;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('uz-UZ');
+            document.getElementById('cert-buyer').textContent = buyer;
+            document.getElementById('cert-phone').textContent = phone;
+            document.getElementById('cert-payment').textContent = payment;
+            document.getElementById('cert-properties').textContent = selectedItems.map(i => `${i.title} (${i.district}, ${i.area} m²)`).join('; ');
+            document.getElementById('cert-total').textContent = formatPrice(totalUSD);
+
+            document.getElementById('checkout-form-step').classList.add('hidden');
+            document.getElementById('checkout-certificate-step').classList.remove('hidden');
+            showToast("Rasmiy bron sertifikati muvaffaqiyatli yaratildi!");
+        }
+
+        /* ==========================================================================
+           6. MORTGAGE & INSTALLMENT CALCULATOR
+           ========================================================================== */
+        function calculateMortgage() {
+            const price = Number(document.getElementById('calc-price').value);
+            const downPct = Number(document.getElementById('calc-down').value);
+            const years = Number(document.getElementById('calc-years').value);
+            const annualRate = Number(document.getElementById('calc-rate').value);
+
+            const downPayment = Math.round(price * (downPct / 100));
+            const loanAmount = Math.max(0, price - downPayment);
+            const months = years * 12;
+
+            let monthly = 0;
+            if (loanAmount > 0) {
+                if (annualRate === 0) {
+                    monthly = loanAmount / months;
+                } else {
+                    const monthlyRate = (annualRate / 100) / 12;
+                    monthly = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+                }
+            }
+
+            const totalPayout = (monthly * months) + downPayment;
+            const totalInterest = Math.max(0, totalPayout - price);
+
+            const principalPct = totalPayout > 0 ? Math.round((price / totalPayout) * 100) : 100;
+            const interestPct = 100 - principalPct;
+
+            document.getElementById('calc-price-display').textContent = '$' + price.toLocaleString('en-US');
+            document.getElementById('calc-down-pct').textContent = downPct;
+            document.getElementById('calc-down-display').textContent = '$' + downPayment.toLocaleString('en-US');
+            document.getElementById('calc-years-display').textContent = `${years} yil (${months} oy)`;
+            document.getElementById('calc-rate-display').textContent = `${annualRate}%`;
+
+            const monthlyRounded = Math.round(monthly);
+            document.getElementById('calc-monthly-result').textContent = `$${monthlyRounded.toLocaleString('en-US')} / oy`;
+            document.getElementById('calc-monthly-uzs').textContent = `≈ ${(monthlyRounded * USD_TO_UZS).toLocaleString('ru-RU')} so'm / oy`;
+
+            document.getElementById('calc-loan-amount').textContent = '$' + loanAmount.toLocaleString('en-US');
+            document.getElementById('calc-total-payout').textContent = '$' + Math.round(totalPayout).toLocaleString('en-US');
+
+            document.getElementById('calc-bar-principal').style.width = `${principalPct}%`;
+            document.getElementById('calc-bar-interest').style.width = `${interestPct}%`;
+            document.getElementById('calc-ratio-label').textContent = `${principalPct}% / ${interestPct}%`;
+        }
+
+        /* ==========================================================================
+           7. BUILT-IN AI REALTOR ASSISTANT WIDGET
+           ========================================================================== */
+        function toggleAIRealtor() {
+            const box = document.getElementById('ai-realtor-box');
+            box.classList.toggle('hidden');
+        }
+
+        function askAIRealtor(text) {
+            document.getElementById('ai-realtor-input').value = text;
+            sendAIRealtorMessage();
+        }
+
+        function sendAIRealtorMessage() {
+            const input = document.getElementById('ai-realtor-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            const feed = document.getElementById('ai-realtor-messages');
+            feed.innerHTML += `
+                <div class="p-2.5 rounded-2xl rounded-tr-none bg-[#C5A059] text-[#0A0C10] font-medium ml-8">
+                    ${query}
+                </div>
+            `;
+            input.value = '';
+            feed.scrollTop = feed.scrollHeight;
+
+            setTimeout(() => {
+                const q = query.toLowerCase();
+                let matches = [...PROPERTIES];
+
+                // Extract budget number if present
+                const numMatch = q.replace(/\s+/g, '').match(/(\d{5,6})/);
+                if (numMatch) {
+                    const budget = Number(numMatch[1]);
+                    matches = matches.filter(p => p.priceUSD <= budget);
+                } else if (q.includes('200')) {
+                    matches = matches.filter(p => p.priceUSD <= 200000);
+                }
+
+                if (q.includes('basseyn') || q.includes('villa')) {
+                    matches = matches.filter(p => p.type === 'Villa');
+                } else if (q.includes('smart') || q.includes('arzon') || q.includes('kvartira')) {
+                    matches = matches.filter(p => p.type === 'Smart Kvartira');
+                } else if (q.includes('pentxaus')) {
+                    matches = matches.filter(p => p.type === 'Pentxaus');
+                }
+
+                if (matches.length === 0) matches = PROPERTIES.slice(0, 2);
+                const top = matches.slice(0, 2);
+
+                const replyHtml = `
+                    <div class="p-3 rounded-2xl rounded-tl-none bg-[#C5A059]/12 border border-[#C5A059]/30 space-y-2">
+                        <div>Sizning so'rovingizga eng mos <strong>${top.length} ta variant</strong> topildi:</div>
+                        ${top.map(m => `
+                            <div class="p-2 rounded-xl surface-box flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-[#C5A059]">${m.title}</div>
+                                    <div class="text-[10px] opacity-75">${m.district} • ${m.area} m² • ${formatPrice(m.priceUSD)}</div>
+                                </div>
+                                <button onclick="openPropertyModal(${m.id})" class="px-2.5 py-1 rounded-lg gold-btn text-[10px] shrink-0">Ko'rish</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                feed.innerHTML += replyHtml;
+                feed.scrollTop = feed.scrollHeight;
+            }, 350);
+        }
+
+        /* ==========================================================================
+           8. TOAST NOTIFICATIONS & INITIALIZATION
+           ========================================================================== */
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-[#12151D] text-white border border-[#C5A059]/50 text-xs shadow-2xl flex items-center gap-2 animate-fade-up';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#C5A059]"></span><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateBadges();
+            applyFilters();
+            renderComparison();
+            calculateMortgage();
+        });
+    </script>
+</body>
+</html>
